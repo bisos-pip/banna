@@ -55,6 +55,7 @@ import collections
 ####+END:
 
 from dataclasses import dataclass, field
+import re
 
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "Data Classes " :anchor ""  :extraInfo "Data Class Definitions"
@@ -72,11 +73,12 @@ class TcpPortNuInfo(object):
 ####+END:
     """
 ** Abstraction of
-** hereIp is the 127.0.22.x address of <hereName>.here in /etc/hosts (see bannaForEtcHosts).
-   Like portNu, it is assigned once and never recomputed: a new entry never moves an
-   existing one. None means the port has no .here name.
+** hereIp is the 127.0.22.x address of <hereName>.internal in /etc/hosts (see bannaForEtcHosts
+   and hereFqdn). Like portNu, it is assigned once and never recomputed: a new entry never moves
+   an existing one. None means the port has no here name.
 ** hereName defaults to portName. It differs when the name humans browse belongs to
-   another port of the same service (kafka.here is served by the kafbatUi port).
+   another port of the same service (kafka.internal is served by the kafbatUi port), or when
+   portName is not a valid host name (csPlayerUi_dev is csPlayerUi-dev).
 """
     portNu: int | None = None
     portName: str | None = None
@@ -241,7 +243,7 @@ tcpPortsAssignedList.tcpPortsList[prometheusNodeExporter.portName or 'prometheus
 pypiserver = TcpPortNuInfo(
     portNu=24013,
     portName='pypiserver',
-    portDescription="pypiserver, a private Python package index (ver 2.4.2); pypiserver.here also serves pypi-browser",
+    portDescription="pypiserver, a private Python package index (ver 2.4.2); pypiserver.internal also serves pypi-browser",
     assignedBy="Mohsen",
     assignmentDate="<2026-10-16 Fri 19:00>",
     hereIp="127.0.22.116",
@@ -251,7 +253,7 @@ tcpPortsAssignedList.tcpPortsList[pypiserver.portName or 'pypiserver'] = pypiser
 pypiBrowser = TcpPortNuInfo(
     portNu=24014,
     portName='pypiBrowser',
-    portDescription="pypi-browser, web UI over pypiserver (pypi-browser-webapp ver 0.0.12), at pypiserver.here/",
+    portDescription="pypi-browser, web UI over pypiserver (pypi-browser-webapp ver 0.0.12), at pypiserver.internal/",
     assignedBy="Mohsen",
     assignmentDate="<2026-10-16 Fri 19:00>",
 )
@@ -290,7 +292,7 @@ tcpPortsAssignedList.tcpPortsList[geneweb.portName or 'geneweb'] = geneweb
 platform = TcpPortNuInfo(
     portNu=24018,
     portName='platform',
-    portDescription="platform.here, the static Gatsby site of this platform's capabilities (nginx serves it)",
+    portDescription="platform.internal, the static Gatsby site of this platform's capabilities (nginx serves it)",
     assignedBy="Mohsen",
     assignmentDate="<2026-10-16 Fri 22:40>",
     hereIp="127.0.22.120",
@@ -300,7 +302,7 @@ tcpPortsAssignedList.tcpPortsList[platform.portName or 'platform'] = platform
 astroStarter = TcpPortNuInfo(
     portNu=24019,
     portName='astroStarter',
-    portDescription="astroStarter.here, the ByStar Astro starter as a site (nginx serves it)",
+    portDescription="astroStarter.internal, the ByStar Astro starter as a site (nginx serves it)",
     assignedBy="Mohsen",
     assignmentDate="<2026-10-18 Sun 00:30>",
     hereIp="127.0.22.122",
@@ -315,6 +317,7 @@ csPlayerPerf_dev = TcpPortNuInfo(
     portDescription="Backend API performer service (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
+    hereName="csPlayerPerf-dev",
     hereIp="127.0.22.104",
 )
 tcpPortsAssignedList.tcpPortsList[csPlayerPerf_dev.portName or 'csPlayerPerf_dev'] = csPlayerPerf_dev
@@ -325,6 +328,7 @@ csPlayerUi_dev = TcpPortNuInfo(
     portDescription="Reveal Gatsby site wrapping csLineInvoker and others (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
+    hereName="csPlayerUi-dev",
     hereIp="127.0.22.106",
 )
 tcpPortsAssignedList.tcpPortsList[csPlayerUi_dev.portName or 'csPlayerUi_dev'] = csPlayerUi_dev
@@ -335,6 +339,7 @@ csLineInvoker_dev = TcpPortNuInfo(
     portDescription="Line invoker service (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
+    hereName="csLineInvoker-dev",
     hereIp="127.0.22.102",
 )
 tcpPortsAssignedList.tcpPortsList[csLineInvoker_dev.portName or 'csLineInvoker_dev'] = csLineInvoker_dev
@@ -345,6 +350,7 @@ sonCliPlayerUi_dev = TcpPortNuInfo(
     portDescription="SON CLI player UI service (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
+    hereName="sonCliPlayerUi-dev",
     hereIp="127.0.22.110",
 )
 tcpPortsAssignedList.tcpPortsList[sonCliPlayerUi_dev.portName or 'sonCliPlayerUi_dev'] = sonCliPlayerUi_dev
@@ -355,6 +361,7 @@ sonCliLineInvoker_dev = TcpPortNuInfo(
     portDescription="SON CLI line invoker service (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
+    hereName="sonCliLineInvoker-dev",
     hereIp="127.0.22.108",
 )
 tcpPortsAssignedList.tcpPortsList[sonCliLineInvoker_dev.portName or 'sonCliLineInvoker_dev'] = sonCliLineInvoker_dev
@@ -365,6 +372,7 @@ starterSidebar_dev = TcpPortNuInfo(
     portDescription="Starter sidebar service (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
+    hereName="starterSidebar-dev",
     hereIp="127.0.22.112",
 )
 tcpPortsAssignedList.tcpPortsList[starterSidebar_dev.portName or 'starterSidebar_dev'] = starterSidebar_dev
@@ -372,9 +380,10 @@ tcpPortsAssignedList.tcpPortsList[starterSidebar_dev.portName or 'starterSidebar
 platform_dev = TcpPortNuInfo(
     portNu=25018,
     portName='platform_dev',
-    portDescription="platform.here Gatsby site (development)",
+    portDescription="platform-dev.internal, the Gatsby site (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-10-16 Fri 22:40>",
+    hereName="platform-dev",
     hereIp="127.0.22.121",
 )
 tcpPortsAssignedList.tcpPortsList[platform_dev.portName or 'platform_dev'] = platform_dev
@@ -382,16 +391,31 @@ tcpPortsAssignedList.tcpPortsList[platform_dev.portName or 'platform_dev'] = pla
 astroStarter_dev = TcpPortNuInfo(
     portNu=25019,
     portName='astroStarter_dev',
-    portDescription="astroStarter.here Astro site (development)",
+    portDescription="astroStarter-dev.internal, the Astro site (development)",
     assignedBy="Mohsen",
     assignmentDate="<2026-10-18 Sun 00:30>",
+    hereName="astroStarter-dev",
     hereIp="127.0.22.123",
 )
 tcpPortsAssignedList.tcpPortsList[astroStarter_dev.portName or 'astroStarter_dev'] = astroStarter_dev
 
 
+hereDomain = "internal"
+"""The suffix of every here name: <hereName>.internal (bisos.pals's PALS names too).
+
+ICANN reserves .internal for private use, and no browser preloads it. Until 2026-11 it was .here,
+a Google gTLD that Chromium preloads as https-only (bisos-pip/banna AI-WorkPlan.org, Stage 4).
+Write a here name through hereFqdn(), never with the suffix spelled out.
+"""
+
+
+def hereFqdn(hereName: str) -> str:
+    """<hereName>.internal --- the name in /etc/hosts, nginx server_name and URLs."""
+    return f"{hereName}.{hereDomain}"
+
+
 def hereEntries() -> list[tuple[str, str, int | None]]:
-    """(hereIp, hereName, portNu) of every port that has a .here name, sorted by hereName.
+    """(hereIp, hereName, portNu) of every port that has a here name, sorted by hereName.
 
     The source of the banna dblock of /etc/hosts (bannaInfo.cs -i bannaForEtcHosts).
     """
@@ -404,7 +428,7 @@ def hereEntries() -> list[tuple[str, str, int | None]]:
 
 
 def hereIpOf(hereName: str) -> str | None:
-    """The 127.0.22.x address of <hereName>.here --- without /etc/hosts having to be current."""
+    """The 127.0.22.x address of hereFqdn(hereName) --- without /etc/hosts having to be current."""
     for hereIp, name, _ in hereEntries():
         if name == hereName:
             return hereIp
@@ -412,14 +436,17 @@ def hereIpOf(hereName: str) -> str | None:
 
 
 def _hereEntriesValidate() -> None:
-    """Two .here names on one IP would silently route to the wrong vhost: refuse at import."""
+    """Two here names on one IP would silently route to the wrong vhost: refuse at import.
+    A hereName must also be a valid host label (RFC 1123: letters, digits, hyphens)."""
     seenIps: dict[str, str] = {}
     seenNames: set[str] = set()
     for hereIp, hereName, _ in hereEntries():
+        if not re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?", hereName):
+            raise ValueError(f"banna: hereName {hereName} is not a valid host label (RFC 1123)")
         if not hereIp.startswith("127.0.22.") or not 0 <= int(hereIp.rsplit(".", 1)[1]) <= 255:
-            raise ValueError(f"banna: {hereName}.here hereIp={hereIp} is outside 127.0.22.0/24")
+            raise ValueError(f"banna: {hereFqdn(hereName)} hereIp={hereIp} is outside 127.0.22.0/24")
         if hereIp in seenIps:
-            raise ValueError(f"banna: {hereName}.here and {seenIps[hereIp]}.here both have hereIp={hereIp}")
+            raise ValueError(f"banna: {hereFqdn(hereName)} and {hereFqdn(seenIps[hereIp])} both have hereIp={hereIp}")
         if hereName in seenNames:
             raise ValueError(f"banna: hereName {hereName} is assigned to more than one port")
         seenIps[hereIp] = hereName

@@ -27,6 +27,24 @@ Fill in the sections below when asked to update, following the structure provide
 
 * Current State
 
+  2026-11-26 (from a bisos-pip/b session): *Stage 4 (AI-WorkPlan.org) done and committed, verified on
+  the dev host (4.6), not yet on a VM, not released*: every =<name>.here= is now =<name>.internal=
+  (Mohsen's decision, 2026-11-25). =.here= is a Google gTLD on Chromium's HSTS preload list
+  (force-https, subdomains included) and in General Availability since 2026-11-17, so Chrome
+  cannot open =http://<x>.here=.
+  - The suffix has one home: =tcpPorts.hereDomain= (="internal"=) and =tcpPorts.hereFqdn(name)=.
+    =bannaForEtcHosts=, bisos.pals's name check, bisos.dnsCap's Knot zone (now =internal.=) and the
+    =fqdn= of the eight CBM packages' =*Info.py= use them.
+  - The eight =_dev= ports have =hereName= =<base>-dev= (=csPlayerUi-dev.internal=): an underscore is
+    not a valid host label. =_hereEntriesValidate= now refuses one (RFC 1123).
+  - Everything else (vhosts, URLs, READMEs, panels, skills, sites) was renamed text: 254 files in 26
+    repos (=AI-WorkPlan.org= 4.1--4.5 Results). Records of the past --- =AI-WorkPlan.org=, archives,
+    =AI-Outputs.org=, the dated entries below --- keep =.here=.
+  - Left: the releases (bisos.banna first), the hosts (=/etc/hosts= dblocks, =/bisos/var/palsHere=,
+    re-materializing the vhosts) and the VM run: 4.6. =.localhost= vhost names: 4.7, postponed.
+
+  Below, dated entries from before Stage 4: they name the =.here= of their time.
+
   2026-10-09/10 (from a bisos-pip/kafka session; commits 7d73d85, 115db49, 1a36ee4):
   - banna is now installed *editable* in bisos3 (Mohsen, 2026-10-09). The "mirrored to
     site-packages" notes below are history: edits to the repo now take effect directly.
@@ -84,15 +102,16 @@ Fill in the sections below when asked to update, following the structure provide
   - =py3/test/verify.sh= — runs =bannaInfo.cs= and =bannaInfo.cs -i bannaForEtcHosts=.
   - =py3/test/hosts= — example hosts file with a =bx:dblock:global:run-result-stdout= block.
 
-  *Non-editable install*: =bisos.banna= is installed non-editable. Every change to
-  =banna_csu.py= must be mirrored to
-  =/bisos/venv/py3/bisos3/lib/python3.11/site-packages/bisos/banna/banna_csu.py=.
+  - =tcpPorts.hereDomain= / =hereFqdn()=: the suffix of every here name (=.internal=), for banna
+    and its consumers (Stage 4).
+
+  bisos.banna is installed editable in bisos3 (since 2026-10-09): no site-packages mirroring.
 
 * What Works
 
   - =bannaInfo.cs= — lists all commands, runs examples.
-  - =bannaForEtcHosts= — prints sorted =127.0.22.1xx  <name>.here= lines to stdout,
-    one per entry in =tcpPortsAssignedList=, starting at =127.0.22.100=.
+  - =bannaForEtcHosts= — prints =<hereIp>  <hereName>.internal  # port=<portNu>= lines, sorted by
+    hereName, at each port's stored hereIp (2026-11-26: 24 names).
   - =updateEtcHosts <filePath>= — invokes =py-dblock.cs -i updateDblocks <filePath>=,
     expanding =bx:dblock:global:run-result-stdout= blocks in that file.
   - =py3/test/verify.sh= runs both commands without error.
@@ -109,10 +128,11 @@ Fill in the sections below when asked to update, following the structure provide
   - =bannaForEtcHosts= outputs to stdout only (via =print()=); no opResults. This
     is intentional — the pyDblock =run-result-stdout= handler captures stdout to
     fill the dblock body.
-  - Each output line format is =IP  name.here  # port=NNNNN= so the hosts file
+  - Each output line format is =IP  name.internal  # port=NNNNN= so the hosts file
     is self-documenting about which service owns each loopback address.
-  - IP assignment starts at =127.0.22.100= and increments sequentially over the
-    alphabetically sorted service name list.
+  - IPs are stored per port (=hereIp=) and never renumbered; a rename keeps the address (Stage 4).
+  - The suffix is =.internal=, not =.localhost=: browsers and curl answer loopback for every
+    =*.localhost= without reading =/etc/hosts=, so the per-name addresses would be ignored.
   - =updateEtcHosts= delegates entirely to =py-dblock.cs= rather than importing
     pyDblock directly, keeping banna free of a hard dependency on bisos.pyDblock.
 

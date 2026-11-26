@@ -262,8 +262,8 @@ class bannaForEtcHosts(cs.Cmnd):
             return failed(cmndOutcome)
 ####+END:
         if self.cmndDocStr(""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The banna dblock of /etc/hosts: one =<hereIp>  <hereName>.here  # port=<portNu>=
-        line per port that has a hereIp. Ports without one get no .here name.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The banna dblock of /etc/hosts: one =<hereIp>  <hereName>.internal  # port=<portNu>=
+        line per port that has a hereIp (tcpPorts.hereFqdn). Ports without one get no here name.
         #+end_org """): return(cmndOutcome)
 
         self.captureRunStr(""" #+begin_org
@@ -276,11 +276,11 @@ class bannaForEtcHosts(cs.Cmnd):
         if self.justCaptureP(): return cmndOutcome
 
         # Each IP is stored with its port in tcpPorts (hereIp), not derived from its position
-        # in the sorted list: a new port must never move an existing .here name.
+        # in the sorted list: a new port must never move an existing here name.
         from bisos.banna import tcpPorts
         lines = []
         for hereIp, hereName, portNu in tcpPorts.hereEntries():
-            line = f"{hereIp}  {hereName}.here  # port={portNu}"
+            line = f"{hereIp}  {tcpPorts.hereFqdn(hereName)}  # port={portNu}"
             print(line)
             lines.append(line)
 

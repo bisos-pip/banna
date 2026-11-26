@@ -4,15 +4,6 @@
 #+OPTIONS: toc:4
 #+TAGS: me ai aiAndMe
 
-# Provenance (installed once by startAiActivity.cs --- not regenerated):
-#   Date:      2026-07-19T17:12:22-07:00
-#   User:      bystar
-#   Templates: /bisos/apps/defaults/ai-templates
-#   Command:   /bisos/venv/py3/devbin/startAiActivity.cs -i initiate --root=repo --activity=bisos-pip
-
-####+BEGIN: b:ai:workflow/driver
-####+END:
-
 ####+BEGIN: b:ai:file/particulars
 * AI Working Context
   Working Directory: /bisos/git/auth/bxRepos/bisos-pip/banna
@@ -20,6 +11,31 @@
   Activity: bisos-pip
   Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org, README.org
 ###+END:
+
+####+BEGIN: b:ai:workflow/driver
+*  [[elisp:(revert-buffer)][revert-buffer]] | [[elisp:(toggle-read-only)][read/wr]] | [[elisp:(show-all)][Show-All]]  [[elisp:(org-shifttab)][Overview]]  [[elisp:(progn (org-shifttab) (org-content))][Content]] | [[elisp:(delete-other-windows)][(1)]] | [[elisp:(progn (save-buffer) (kill-buffer))][S&Q]] [[elisp:(save-buffer)][Save]] [[elisp:(kill-buffer)][Quit]] [[elisp:(bury-buffer)][Bury]] [[elisp:(magit)][Magit]]
+*  [[elisp:(org-cycle)][AI Workflow Driver]]  --  *$Emacs*  *^Bash*  /@VS Code/  #prompt-claude  _!submit-claude_
+  State     :: (Refresh, on the Info line, shows the session)
+  Info      :: *[[elisp:(b:ai:workflow/driver/refresh)][$Refresh]]* | *[[elisp:(blee:bnsm:panel-goto "/bisos/panels/bisos-core/bisos-pip/bisos.aiActivity/newStart/_nodeBase_")][$Panel]]* | *[[elisp:(b:vscode:claude/dispatch)][$Transient]]* | *[[elisp:(b:vscode/partnerShow)][$partner]]* | *[[file:/bisos/git/bxRepos/blee/vscode-claude/README.org][$vscode-claude-README]]* | *[[file:/bisos/git/bxRepos/bisos-pip/aiActivity/README.org][$aiActivity-README]]*
+  newStart  :: *[[bashRun:vscodeClaude-assemble.cs -i fullCheck][$setup-check]]* | *[[bashRun:vscodeClaude-assemble.cs -i fullUpdate][$setup]]* | *[[elisp:(b:vscode/init)][$partner-init]]* | [[aiActivity:session-start][#session-start]] | _[[aiActivity:S=session-start][!session-start]]_
+  VS Code   :: *[[bashRunHere:vscode.cs][^vscode.cs]]* | *[[bashRunHere:vscodeClaude.cs][^vscodeClaude.cs]]* | /[[elisp:(b:vscode/fileOpen)][@Visit]]/ | /[[elisp:(b:vscode/rootOpen)][@root-window]]/   <- Ctrl+K Ctrl+E
+  Session   :: *[[elisp:(b:vscode:claude/sessionSelect)][$select-session]]* | [[aiActivity:session-start][#session-start]] | [[aiActivity:session-report][#session-report]] | [[aiActivity:session-summary][#session-summary]] | _[[aiActivity:S=session-start][!session-start]]_
+  Activity  :: *[[bashRunHere:aiActivity.cs][^aiActivity.cs]]* | [[aiActivity:activity-reach][#activity-reach]] | [[aiActivity:activity-report][#activity-report]] | _[[aiActivity:S=activity-reach][!activity-reach]]_
+  Read      :: [[aiActivity:status-read][#status-read]] | [[aiActivity:archive-read][#archive-read]] | [[aiActivity:ai-outputs][#ai-outputs]] | _[[aiActivity:S=status-read][!status-read]]_ | _[[aiActivity:S=archive-read][!archive-read]]_ | _[[aiActivity:S=ai-outputs][!ai-outputs]]_
+  Work      :: [[aiActivity:todo-do][#todo-do]] | [[aiActivity:todo-done][#todo-done]] | _[[aiActivity:S=todo-do][!todo-do]]_ | _[[aiActivity:S=todo-done][!todo-done]]_ | *[[elisp:(b:ai:workflow/driver/aiOutputsVisit)][$Visit-AiOutputs]]*
+  Record    :: [[aiActivity:status-update][#status-update]] | [[aiActivity:archive-update][#archive-update]] | [[aiActivity:context-trim][#context-trim]] | _[[aiActivity:S=status-update][!status-update]]_ | _[[aiActivity:S=archive-update][!archive-update]]_
+  Git       :: [[aiActivity:git-uncommitted-list][#git-uncommitted-list]] | [[aiActivity:git-commit-msg][#git-commit-msg]] | _[[aiActivity:S=git-uncommitted-list][!git-uncommitted-list]]_ | _[[aiActivity:S=git-commit-msg][!git-commit-msg]]_
+  Close     :: [[aiActivity:session-verify][#session-verify]] | [[aiActivity:skills-improve][#skills-improve]] | _[[aiActivity:S=git-commit-walk][!git-commit-walk]]_ | _[[aiActivity:S=git-pull-list-add][!git-pull-list-add]]_
+  newResume :: *[[bashRun:git -C /bxRepos/blee-binders/evolution pull --rebase][$outputs-pull]]* | *[[elisp:(b:ai:workflow/driver/pullListVisit)][$pull-list]]* | *[[bashRun:pipPkgsStatus.cs -i pkgsStatus][$pipPkgsStatus]]* | [[aiActivity:newResume-confirm][#newResume-confirm]] | _[[aiActivity:S=newResume-confirm][!newResume-confirm]]_
+
+####+END:
+
+# Provenance (installed once by startAiActivity.cs --- not regenerated):
+#   Date:      2026-07-19T17:12:22-07:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/startAiActivity.cs -i initiate --root=repo --activity=bisos-pip
+
 
 This Work Plan file drives the AI collaborative development.
 Interactions are broken down into "Stages". Each Stage has a set
@@ -143,6 +159,155 @@ SCHEDULED: <2026-09-30 Wed>
   qmailq, qmailr, qmails in group qmail=510), 517-519 spare. Accounts may share a group
   (groupName); the import-time check requires one gid per group and one group per gid.
   useraddScriptBlock('qmail') creates the whole block. bisos.qmail does not use it yet.
+** -
+
+* Stage 4: From =.here= to =.internal=
+
+<<Stage 4>>
+
+Goal: every local service name =<name>.here= becomes =<name>.internal=, in =/etc/hosts= and
+everywhere that names it. Decided by Mohsen, 2026-11-25 (from a bisos-pip/b session).
+
+** The Problem
+
+=http://airflow.here= does not open in Chrome (found by Mohsen in the VM's container). =.here=
+is a real gTLD of Google Registry (applied for in 2012), and it is on Chromium's HSTS preload list:
+=net/http/transport_security_state_static.json= has
+={ "name": "here", "policy": "public-suffix", "mode": "force-https", "include_subdomains": true }=
+(checked 2026-11-25, as are =.eat= and =.fly=). Chrome rewrites =http://<x>.here= to =https://=
+before any name lookup, so =/etc/hosts= cannot help and there is no fallback. Since
+November 17, 2026 (General Availability, Google Registry's announcement) anyone can register a
+=.here= name, so a host whose =/etc/hosts= lacks a line now reaches a public site.
+
+** The Decisions (Mohsen, 2026-11-25)
+
+- *=.internal=*, in =/etc/hosts=. It is reserved for private use by ICANN (Board resolution,
+  2024; not one of RFC 2606's four: =.test=, =.example=, =.invalid=, =.localhost=) and is not
+  preloaded. =/etc/hosts= and banna's per-name addresses (=127.0.22.x=, the PALS' =127.0.55.x=)
+  keep working, for every tool alike.
+- *Not =.localhost=, for now.* Chromium (=ResolveLocalHostname=) and curl answer =::1= /
+  =127.0.0.1= for every =*.localhost= without reading =/etc/hosts= (RFC 6761 6.3), so the per-name
+  addresses would be ignored. A =<name>.localhost= in a vhost's =server_name= (no hosts line; a
+  browser "secure context" over http) is postponed: 4.7.
+- *No backwards compatibility*: =.here= is dropped at once, not kept beside =.internal=.
+- *Only the suffix changes.* "here" stays as the concept in identifiers and paths: =hereIp=,
+  =hereName=, =hereEntries=, =palsHere=, =uri/here/value=, the hereWeb realm, =-here-dns.pcs=.
+  Addresses are kept: a name is renamed, never renumbered.
+
+** The Extent
+
+2026-11-25, files naming =<x>.here= (=grep -rlI -E '[A-Za-z0-9]\.here\b'= under =/bisos/git/bxRepos=:
+=bisos-pip bisos bxObjects bisos-web blee bxGenesis=, without generated files, archives and
+=AI-Outputs.org=): 305 files in 44 repos. bxObjects/bro_rawBisos 51; bisos-web/csPlayer-webUi 18;
+pals 17; airflow 14; aiTemplates-DE 13 (skills); grafana, pypiserver, prometheus, kafka, gitlab,
+geneweb, devpi 12 each; bisos-web/astro-starter-bystar 11; marmee 11; webCap 9; dnsCap 9; common,
+b 6; csPlayerPerf-drf, lcnt, crypt, banna 5; then 26 repos with 1--3. Some hits are prose.
+
+* Stage 4 TODOs
+** +
+** TODO [#A] <<4.1>> banna: one suffix, =.internal=, from one place :aiAndMe:
+=tcpPorts.py=: a constant for the suffix and a =hereFqdn(name)= helper; =hereEntries()=,
+=hereIpOf()=, the port descriptions and =bannaForEtcHosts= (=banna_csu.py=) use them;
+=py3/tests/etcHosts=, README.org, the panel. Consumers in code then call banna rather than writing
+the suffix. Open: =_dev= names (=astroStarter_dev=): an underscore is not valid in a host name
+(RFC 1123); rename to =-dev= in the same pass? Release bisos.banna first: every later TODO depends
+on it.
+----- Results: ------
+2026-11-26. =tcpPorts.py=: =hereDomain = "internal"= and =hereFqdn(name)=; =bannaForEtcHosts= writes
+=hereFqdn(hereName)=; the docstrings and port descriptions name =.internal=. The =_dev= names are now
+=-dev= (Mohsen, 2026-11-26): the eight =_dev= ports got =hereName="<base>-dev"= (portName unchanged,
+addresses unchanged), and =_hereEntriesValidate= refuses a hereName that is not an RFC 1123 label.
+=py3/tests/etcHosts= regenerated (=bannaInfo.cs -i updateEtcHosts=; 24 names, it had 13); README.org
+(text and two TOC anchors), AI-DevStatus.org. Tested: =bannaInfo.cs -i bannaForEtcHosts= prints the
+24 =.internal= lines at the old addresses; =py3/tests/verify.sh= runs. Not done: the release (yours,
+first: the =fqdn= fields of 4.3 and bisos.pals call =hereFqdn= / =hereDomain=).
+
+** TODO [#A] <<4.2>> pals: the PALS names :aiAndMe:
+bisos.pals (=palsHere.py=, =palsOfSys=, the generic =pals-*.spcs=): names written as
+=<name>.internal=; the =palsHere= dblock of =/etc/hosts=; existing hosts'
+=/bisos/var/palsHere/uri.list= and each site's =uri/here/value= (a migration verb, or by hand: the
+addresses stay).
+----- Results: ------
+2026-11-26. bisos.pals: =palsHere.py= builds its name check from =tcpPorts.hereDomain= (a =.here=
+name is now refused: tested), and the docs, examples, panel and graphviz texts name =.internal=
+(13 files). bro_rawBisos's PALS example =uri/here/value= is =example.org.internal=. Not done (host
+state, 4.6): this host's =/bisos/var/palsHere/uri.list= still has =example.org.here=, and
+=palsForEtcHosts= prints it as is. Migrate each host by hand, addresses kept:
+=sudo sed -i 's/\.here  #/.internal  #/' /bisos/var/palsHere/uri.list=, then the =/etc/hosts= dblocks.
+Requires the new bisos.banna.
+
+** TODO [#A] <<4.3>> The CBM packages: vhosts, URLs, dns :aiAndMe:
+=server_name=, URLs and examples in airflow, grafana, pypiserver, prometheus, kafka, gitlab,
+geneweb, devpi, marmee, webCap, dnsCap, common, lcnt, crypt, capability and the rest of the Extent,
+each in its repo; through banna's helper where it is code. Each package released after
+bisos.banna.
+----- Results: ------
+2026-11-26. In airflow, grafana, pypiserver, prometheus, kafka, gitlab, geneweb, devpi: =fqdn= in
+=<name>Info.py= is =bannaTcpPorts.hereFqdn('<name>')= (each imports and gives =<name>.internal=:
+tested), and the vhosts, URLs, =-here-dns.pcs=, verify.sh checks, READMEs and panels name
+=.internal= (10--12 files each). bisos.dnsCap: the Knot test zone is =internal.= (=hereZoneSpec=
+uses =hereDomain=; zone file generated and checked by eye; =verify.sh='s dnspython check not run:
+no =dns= module in dev-bisos3), plus the =-here-dns.pcs= examples. webCap 8, postgres 2, pyDblock 2
+(its hosts test fixtures), capability 1, crypt 1, lcnt and csPlayer 1. File names (=-here-dns.pcs=)
+and identifiers keep "here". Not done: releases after bisos.banna; re-materializing.
+
+** TODO [#A] <<4.4>> The sites and the CBM tree :aiAndMe:
+bxObjects/bro_rawBisos (leaves, =cbsSpec= values, the sites' content), bisos-web (csPlayer-webUi,
+astro-starter-bystar, csPlayerPerf-drf, the gatsby starter).
+----- Results: ------
+2026-11-26. bxObjects/bro_rawBisos 54 files (leaves, =astroProc.spcs= =fqdn=, the =-wvd.pcs=
+=serverName=, sites' content and pages); bisos-web: csPlayer-webUi 19 (=.env.production=, the
+content tree's =linkUrl= files), astro-starter-bystar 11, csPlayerPerf-drf 5,
+gatsby-starter-bystar-nestedSidebar 2; bxGenesis/start 1. Not touched: built output --- the sites'
+=dist/= (untracked: rebuilt by the CBM walk) and csPlayer-webUi's committed =gatsby/public/= (the
+legacy Gatsby site, not served).
+
+** TODO [#B] <<4.5>> The documents: skills, panels, the ledger :aiAndMe:
+aiTemplates-DE skills (=astro-site-authorship=, =bx-pals-web-site=, =banna-lookup=,
+=cbm-package-authorship=, ...), READMEs and panels of the repos above, =AI-Outputs.org= entries that
+name =.here= (a note, not a rewrite of history), the AI-DevStatus.org pointers.
+----- Results: ------
+2026-11-26. aiTemplates-DE 15 files (=astro-site-authorship=, =bx-pals-web-site=, =banna-lookup=,
+=cbm-package-authorship=, ...), the READMEs and panels above, and a one-line Stage 4 pointer in the
+=AI-DevStatus.org= of each of the 21 other repos that had one. Kept as history: every =AI-WorkPlan.org=,
+the archives, =AI-Outputs.org=, banna's pre-Stage-4 dated entries. The rename: a script that changes
+=<name>.here= and a bare =.here=, but not Python calls (=b_io.tm.here=, =ann.here=, =log.here=, which
+the 2026-11-25 Extent grep had counted: really 254 files, 26 repos, not 305/44). =AI-Outputs.org= (2026-11-26):
+the INFO entry on the rename (with the host steps) and the WORKAROUND on config files never rewritten.
+
+** TODO [#A] <<4.6>> Verify on a VM run, then the hosts :aiAndMe:
+A Raw-BISOS rebuild and its CBM walk (bxGenesis/base Stage 3): =/etc/hosts= has only =.internal=
+names, and each site answers =http://<name>.internal= in the container's Chrome. Then the existing
+hosts: pull, upgrade, re-materialize (the pull list's "After the pull:"). Then the Extent grep
+finds no =.here= name.
+----- Results: ------
+2026-11-26, the dev host (not the VM), with the editable packages of dev-bisos3:
+- =/etc/hosts=: both dblocks regenerated (Mohsen, in Blee, tested on a copy; Claude installed it):
+  24 banna names and =example.org.internal=; =getent= resolves them. =/bisos/var/palsHere/uri.list=
+  migrated by hand (sed).
+- The hereWeb walk (=fto_forwardToLeaves --cmndName=cbm_materialize=, 14 leaves) and the PALS
+  example leaf: new =<fqdn>.internal= vhosts written; the 12 old =*.here= vhosts were removed by
+  hand (the CBM never deletes a vhost), =nginx -t= ok, reloaded.
+- *Found: existing env files are never rewritten.* The sboms write =/etc/default/<name>= only
+  =if [ ! -f ]=, so =/etc/default/{airflow,devpi,prometheus,csPlayerPerf}= kept =.here=; changed
+  by hand (names only), and each =<name>Admin.cs -i driftCheck= then "agrees with the generator".
+  A fresh install is not affected; any later change of an fqdn or port on an existing host is.
+  (=grafana.ini= was rewritten.)
+- *Found, unrelated to the rename:* grafana's sbom fails at =chgrp ... /etc/grafana/provisioning/*=:
+  the glob is expanded by the invoking user's shell, which cannot read that =750 root:grafana=
+  directory. The walk still reported "ran: cbs_materialize ok" (bisos.b Stage 4).
+- Services with changed config restarted (airflow's four, prometheus, devpi, grafana, csPlayerPerf),
+  all active. =curl http://<name>.internal/=: 200 for all 12 sites (grafana, prometheus 302 to their
+  own =.internal= pages). =driftCheck= of airflow, kafka, prometheus, grafana, pypiserver, devpi,
+  geneweb: no drift. No =.here= left in =/etc/hosts=, =/etc/default=, =/etc/grafana=, =/etc/nginx=,
+  =/bisos/var/palsHere=. Rollback copies: =/etc/hosts.preInternal= and a tarball of the configs.
+- Not done: Chrome (Mohsen's); the VM run; the other hosts.
+
+** TODO [#C] <<4.7>> Later: =<name>.localhost= in =server_name= :aiAndMe:
+Postponed (Mohsen, 2026-11-25). For a site that needs a browser secure context over plain http; no
+=/etc/hosts= line (browsers and curl resolve =*.localhost= themselves).
+----- Results: ------
+** -
 
 
 # Local Variables:
