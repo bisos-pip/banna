@@ -27,6 +27,19 @@ Fill in the sections below when asked to update, following the structure provide
 
 * Current State
 
+  2026-12-28 (from a bisos-pip/av session, for bisos-pip/netbox AI-WorkPlan.org 2.2; not committed, not
+  released): =netbox= 24020 (127.0.22.124 netbox.internal); sysAccts =netbox= 530 (home /var/lib/netbox).
+  Next single account: 531.
+
+  2026-12-26 (from a bisos-pip/av session, for bisos-pip/facter AI-WorkPlan.org 2.2; not committed,
+  not released): the PyCS RPyC performers have TCP ports in =tcpPorts.py= (=svcSiteRegBox= 23002,
+  =svcSiteRegContainer= 23003, =svcSiteRegistrars= 23004, =svcFacter= 23005; Mohsen's decision: TCP,
+  Unix sockets only was a mistake); their =unixSockets.py= entries are renamed =<svcName>_unix=.
+  =bannaPortNuOf= reads =tcpPorts= (was a hard-coded table of the Unix-socket numbers, which no TCP
+  bind accepts), refuses an unknown name (was ="NOTFOUND"=), and always returns a list: since 0.42 a
+  single result was unwrapped to a string, and its callers' =results[0]= took its first character.
+  Results and the rest of that work: facter's AI-WorkPlan.org, Stage 2.
+
   2026-11-26 (from a bisos-pip/b session): *Stage 4 (AI-WorkPlan.org) done and committed, verified on
   the dev host (4.6), not yet on a VM, not released*: every =<name>.here= is now =<name>.internal=
   (Mohsen's decision, 2026-11-25). =.here= is a Google gTLD on Chromium's HSTS preload list
@@ -96,7 +109,9 @@ Fill in the sections below when asked to update, following the structure provide
 
   - =py3/bisos/banna/tcpPorts.py= — =TcpPortNuInfo= dataclass, =TcpPortsAssignedList=
     singleton with the full service→port registry.
-  - =py3/bisos/banna/unixSockets.py= — same pattern for Unix socket numbers.
+  - =py3/bisos/banna/unixSockets.py= — same pattern for Unix socket numbers (=<svcName>_unix=).
+  - =py3/bisos/banna/bannaPortNu.py= — =bannaPortNuOf <svcName>...=: the TCP ports of PyCS RPyC
+    performers, as a list, for =bisos.b.cs.ro.ro_sapCreate= and bisos.siteRegistrars' SAPs.
   - =py3/bisos/banna/banna_csu.py= — CS-Lib with all commands; loaded by =bannaInfo.cs=.
   - =py3/bin/bannaInfo.cs= — entry point script (PyCS seeded .cs file).
   - =py3/test/verify.sh= — runs =bannaInfo.cs= and =bannaInfo.cs -i bannaForEtcHosts=.

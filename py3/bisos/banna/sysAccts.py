@@ -202,6 +202,16 @@ csplayer = SysAcctInfo(
 )
 sysAcctsAssignedList.sysAcctsList[csplayer.acctName or 'csplayer'] = csplayer
 
+netbox = SysAcctInfo(
+    acctName='netbox',
+    uid=530,
+    acctDescription="NetBox gunicorn and rq worker (bisos.netbox)",
+    homeDir="/var/lib/netbox",
+    assignedBy="Mohsen",
+    assignmentDate="<2026-12-28 Mon 05:00>",
+)
+sysAcctsAssignedList.sysAcctsList[netbox.acctName or 'netbox'] = netbox
+
 # 530: single-account capabilities, next in line (510-529 are the qmail and gitlab blocks).
 
 # 510-519: the qmail block (bisos.qmail). Classic qmail's seven accounts and two groups:

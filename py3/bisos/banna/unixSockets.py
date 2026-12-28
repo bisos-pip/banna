@@ -89,42 +89,42 @@ class UnixSocketsAssignedList(object):
 unixSocketsAssignedList = UnixSocketsAssignedList()
 
 
-# RPyC Registrars - Using Unix Sockets
-svcSiteRegBox = UnixSocketNuInfo(
+# RPyC performers over Unix sockets. Their TCP ports are in tcpPorts.py under the name without _unix.
+svcSiteRegBox_unix = UnixSocketNuInfo(
     socketNu=22222001,
-    socketName='svcSiteRegBox',
+    socketName='svcSiteRegBox_unix',
     socketDescription="RPyC Registry - Site Registration Box",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
 )
-unixSocketsAssignedList.unixSocketsList[svcSiteRegBox.socketName or 'svcSiteRegBox'] = svcSiteRegBox
+unixSocketsAssignedList.unixSocketsList[svcSiteRegBox_unix.socketName or 'svcSiteRegBox_unix'] = svcSiteRegBox_unix
 
-svcSiteRegContainer = UnixSocketNuInfo(
+svcSiteRegContainer_unix = UnixSocketNuInfo(
     socketNu=22222002,
-    socketName='svcSiteRegContainer',
+    socketName='svcSiteRegContainer_unix',
     socketDescription="RPyC Registry - Site Registration Container",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
 )
-unixSocketsAssignedList.unixSocketsList[svcSiteRegContainer.socketName or 'svcSiteRegContainer'] = svcSiteRegContainer
+unixSocketsAssignedList.unixSocketsList[svcSiteRegContainer_unix.socketName or 'svcSiteRegContainer_unix'] = svcSiteRegContainer_unix
 
-svcSiteRegistrars = UnixSocketNuInfo(
+svcSiteRegistrars_unix = UnixSocketNuInfo(
     socketNu=22222003,
-    socketName='svcSiteRegistrars',
+    socketName='svcSiteRegistrars_unix',
     socketDescription="RPyC Registry - Site Registrars",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
 )
-unixSocketsAssignedList.unixSocketsList[svcSiteRegistrars.socketName or 'svcSiteRegistrars'] = svcSiteRegistrars
+unixSocketsAssignedList.unixSocketsList[svcSiteRegistrars_unix.socketName or 'svcSiteRegistrars_unix'] = svcSiteRegistrars_unix
 
-svcFacter = UnixSocketNuInfo(
+svcFacter_unix = UnixSocketNuInfo(
     socketNu=22222004,
-    socketName='svcFacter',
+    socketName='svcFacter_unix',
     socketDescription="RPyC Facter - System Information Service",
     assignedBy="Mohsen",
     assignmentDate="<2026-02-06 Fri 16:44>",
 )
-unixSocketsAssignedList.unixSocketsList[svcFacter.socketName or 'svcFacter'] = svcFacter
+unixSocketsAssignedList.unixSocketsList[svcFacter_unix.socketName or 'svcFacter_unix'] = svcFacter_unix
 
 
 ####+BEGIN: b:py3:cs:framework/endOfFile :basedOn "classification"

@@ -88,6 +88,8 @@ from bisos.common import csParam
 import collections
 ####+END:
 
+from bisos.banna import tcpPorts
+
 ####+BEGIN: b:py3:cs:orgItem/section :title "Common Parameters Specification" :comment "based on cs.param.CmndParamDict -- As expected from CSU-s"
 """ #+begin_org
 *  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  /Section/    [[elisp:(outline-show-subtree+toggle)][||]] *Common Parameters Specification* based on cs.param.CmndParamDict -- As expected from CSU-s  [[elisp:(org-cycle)][| ]]
@@ -138,7 +140,7 @@ def examples_csu(
     cmnd = cs.examples.cmndEnter
 
     if sectionTitle == 'default':
-        cs.examples.menuChapter('*OBSOLETED -- Now In UnixSockets -- BISOS Registred Port Numbers*')
+        cs.examples.menuChapter('*RPyC Performers -- svcName To TCP Port (banna tcpPorts)*')
 
     cs.examples.menuSection('/RPyC Registrars/')
 
@@ -180,7 +182,10 @@ class bannaPortNuOf(cs.Cmnd):
         cmndArgsSpecDict = self.cmndArgsSpec()
 ####+END:
         if self.cmndDocStr(""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  Map svcName to portNu. Outcome is a list of port numbers.
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  Map svcName to its TCP portNu, from banna's tcpPorts.
+Outcome is always a list of port numbers (strings), one per svcName: callers take =results[0]=.
+An svcName that tcpPorts does not have is a usage error. For one port as a scalar, use
+=bannaTcpPortNuOf= of banna_csu.
         #+end_org """): return(cmndOutcome)
 
         self.captureRunStr(""" #+begin_org
@@ -188,43 +193,18 @@ class bannaPortNuOf(cs.Cmnd):
   bannaInfo.cs -i bannaPortNuOf svcFacter
 #+end_src
 #+RESULTS:
-: ['22222004']
+: ['23005']
         #+end_org """)
         if self.justCaptureP(): return cmndOutcome
 
         result: list[str] = []
         actionArgs = self.cmndArgsGet("0&9999", cmndArgsSpecDict, argsList)
 
-        # print(f"{actionArgs}")
-
-        def mapSvcNameToPortNu(
-                svcName: str,
-        ) -> str:
-            b.comment.orgMode(""" #+begin_org
-*****  [[elisp:(org-cycle)][| *Note:* | ]] Incomplete, needs to look up the port from /bisos/admin/BxANA/portNumbers/transportPortNumberRegistry.txt
-svcName represents a protocol or combination of protocols.
-            #+end_org """)
-
-            portNu: str = ""
-            # RPyC Ports
-            if svcName == 'svcSiteRegBox':
-                portNu = "22222001"
-            elif svcName == 'svcSiteRegContainer':
-                portNu = "22222002"
-            elif svcName == 'svcSiteRegistrars':
-                portNu = "22222003"
-            elif svcName == 'svcFacter':
-                portNu = "22222004"
-            #
-            else:
-                #b_io.eh.problem_usageError(f"Unknown svcName={svcName}")
-                portNu = "NOTFOUND"
-
-            return portNu
-
         for each in actionArgs:
-            portNu = mapSvcNameToPortNu(each)
-            result.append(portNu)
+            portInfo = tcpPorts.tcpPortsAssignedList.tcpPortsList.get(each)
+            if portInfo is None or portInfo.portNu is None:
+                return failed(b_io.eh.problem_usageError_wOp(cmndOutcome, f"banna has no TCP port for svcName={each}"))
+            result.append(str(portInfo.portNu))
 
         b.comment.orgMode(""" #+begin_org
 *****  [[elisp:(org-cycle)][| *Note:* | ]] NOTYET, Next we take in stdin, when interactive.
@@ -233,9 +213,6 @@ svcName represents a protocol or combination of protocols.
 
         print(f"stdin instead of methodInvokeArg = {methodInvokeArg}")
         #+end_org """)
-
-        if len(result) == 1:
-            result = result[0]
 
         return cmndOutcome.set(opResults=result,)
 

@@ -122,6 +122,44 @@ csPlayerPerf = TcpPortNuInfo(
 )
 tcpPortsAssignedList.tcpPortsList[csPlayerPerf.portName or 'csPlayerPerf'] = csPlayerPerf
 
+# PyCS RPyC performers (csPerformer). The portName is the svcName of the SAP (bisos.b.cs.ro).
+# Their Unix sockets are in unixSockets.py as <portName>_unix.
+svcSiteRegBox = TcpPortNuInfo(
+    portNu=23002,
+    portName='svcSiteRegBox',
+    portDescription="RPyC performer - Site Registration Box (bisos.siteRegistrars)",
+    assignedBy="Mohsen",
+    assignmentDate="<2026-12-26 Sat>",
+)
+tcpPortsAssignedList.tcpPortsList[svcSiteRegBox.portName or 'svcSiteRegBox'] = svcSiteRegBox
+
+svcSiteRegContainer = TcpPortNuInfo(
+    portNu=23003,
+    portName='svcSiteRegContainer',
+    portDescription="RPyC performer - Site Registration Container (bisos.siteRegistrars)",
+    assignedBy="Mohsen",
+    assignmentDate="<2026-12-26 Sat>",
+)
+tcpPortsAssignedList.tcpPortsList[svcSiteRegContainer.portName or 'svcSiteRegContainer'] = svcSiteRegContainer
+
+svcSiteRegistrars = TcpPortNuInfo(
+    portNu=23004,
+    portName='svcSiteRegistrars',
+    portDescription="RPyC performer - Site Registrars (bisos.siteRegistrars)",
+    assignedBy="Mohsen",
+    assignmentDate="<2026-12-26 Sat>",
+)
+tcpPortsAssignedList.tcpPortsList[svcSiteRegistrars.portName or 'svcSiteRegistrars'] = svcSiteRegistrars
+
+svcFacter = TcpPortNuInfo(
+    portNu=23005,
+    portName='svcFacter',
+    portDescription="RPyC performer - Facter, system information (bisos.facter)",
+    assignedBy="Mohsen",
+    assignmentDate="<2026-12-26 Sat>",
+)
+tcpPortsAssignedList.tcpPortsList[svcFacter.portName or 'svcFacter'] = svcFacter
+
 csPlayerUi = TcpPortNuInfo(
     portNu=24001,
     portName='csPlayerUi',
@@ -308,6 +346,16 @@ astroStarter = TcpPortNuInfo(
     hereIp="127.0.22.122",
 )
 tcpPortsAssignedList.tcpPortsList[astroStarter.portName or 'astroStarter'] = astroStarter
+
+netbox = TcpPortNuInfo(
+    portNu=24020,
+    portName='netbox',
+    portDescription="NetBox (gunicorn), DCIM/IPAM, the CMDB's read-only projection (bisos.netbox, ver 4.7.8)",
+    assignedBy="Mohsen",
+    assignmentDate="<2026-12-28 Mon 05:00>",
+    hereIp="127.0.22.124",
+)
+tcpPortsAssignedList.tcpPortsList[netbox.portName or 'netbox'] = netbox
 
 
 
