@@ -27,6 +27,11 @@ Fill in the sections below when asked to update, following the structure provide
 
 * Current State
 
+  2026-12-29 (from a bisos-pip/av session, for bisos-pip/capability AI-WorkPlan.org 6.1; not released):
+  =platformAccts.py=, the platform accounts bisos and bystar by name and role (no uid/gid: Mohsen);
+  =capabilityGroupsAccts()= is who gets a capability's groups (dockerProc, kvm). =bannaInfo.cs -i
+  bannaPlatformAccts= lists them.
+
   2026-12-28 (from a bisos-pip/av session, for bisos-pip/netbox AI-WorkPlan.org 2.2; not committed, not
   released): =netbox= 24020 (127.0.22.124 netbox.internal); sysAccts =netbox= 530 (home /var/lib/netbox).
   Next single account: 531.

@@ -32,6 +32,7 @@ bisos.banna is a python package for BISOS Assigned Names and Numbers Authority
 - [[#overview][Overview]]
 - [[#realted-resources][Realted Resources]]
 - [[#what-banna-assigns][What banna Assigns]]
+  - [[#pycs-rpyc-performers][PyCS RPyC performers]]
   - [[#tcp-ports-and-internal-names][TCP ports and =.internal= names]]
   - [[#system-accounts-uidgid][System accounts (uid/gid)]]
   - [[#commands][Commands]]
@@ -50,12 +51,14 @@ banna is the single authority for the names and numbers BISOS services bind to. 
 assigned once and never recomputed, so a new entry never moves an existing one, and each
 registry rejects duplicates when it is imported.
 
-| Registry        | Module           | Assigns                                                         |
-|-----------------+------------------+-----------------------------------------------------------------|
-| TCP ports       | =tcpPorts.py=    | =portNu= per service; and, for those with a =.internal= name, its   |
-|                 |                  | =hereIp= (=127.0.22.x=) and =hereName= (defaults to =portName=) |
-| Unix sockets    | =unixSockets.py= | RPyC socket numbers, as =<svcName>_unix=                        |
-| System accounts | =sysAccts.py=    | =uid=/=gid= of every account a BISOS capability creates         |
+| Registry        | Module           | Assigns                                                       |
+|-----------------+------------------+---------------------------------------------------------------|
+| TCP ports       | =tcpPorts.py=      | =portNu= per service; and, for those with a =.internal= name, its |
+|                 |                  | =hereIp= (=127.0.22.x=) and =hereName= (defaults to =portName=)       |
+| Unix sockets    | =unixSockets.py=   | RPyC socket numbers, as =<svcName>_unix=                        |
+| System accounts | =sysAccts.py=      | =uid=/=gid= of every account a BISOS capability creates         |
+| Platform accts  | =platformAccts.py= | names and roles of bisos and bystar (no numbers): who gets a  |
+|                 |                  | capability's groups (=capabilityGroupsAccts()=)                 |
 
 ** PyCS RPyC performers
 

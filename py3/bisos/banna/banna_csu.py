@@ -149,6 +149,10 @@ def examples_csu(
     cmnd('bannaForEtcPasswd', comment="# /etc/passwd lines of every registered system account")
     cmnd('bannaForEtcGroup', comment="# /etc/group lines of their primary groups")
     cmnd('bannaSysAcctsVerify', comment="# Read-only: this host's accounts against the registry")
+
+    cs.examples.menuSection('/Platform Accounts Registrar -- names and roles/')
+
+    cmnd('bannaPlatformAccts', comment="# bisos, bystar: their roles, and whether each exists here")
     
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "CmndSvc" :anchor ""  :extraInfo "Command Services Section"
@@ -386,6 +390,45 @@ class bannaSysAcctsVerify(cs.Cmnd):
             print(f"{acctName:<12} {status:<9} {detail}")
 
         return cmndOutcome.set(opError=b.OpError.Success, opResults=results,)
+
+
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "bannaPlatformAccts" :comment "" :extent "verify" :ro "noCli" :parsMand "" :parsOpt "" :argsMin 0 :argsMax 0 :pyInv ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<bannaPlatformAccts>>  =verify= ro=noCli   [[elisp:(org-cycle)][| ]]
+#+end_org """
+class bannaPlatformAccts(cs.Cmnd):
+    cmndParamsMandatory = [ ]
+    cmndParamsOptional = [ ]
+    cmndArgsLen = {'Min': 0, 'Max': 0,}
+    rtInvConstraints = cs.rtInvoker.RtInvoker.new_noRo() # NO RO From CLI
+
+    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+    def cmnd(self,
+             rtInv: cs.RtInvoker,
+             cmndOutcome: b.op.Outcome,
+    ) -> b.op.Outcome:
+
+        failed = b_io.eh.badOutcome
+        callParamsDict = {}
+        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
+            return failed(cmndOutcome)
+####+END:
+        if self.cmndDocStr(""" #+begin_org
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  The platform accounts of bisos.banna.platformAccts: name, roles, whether it exists here.
+        Read-only. opResults is the list of the accounts that get a capability's groups.
+        #+end_org """): return(cmndOutcome)
+
+        import pwd
+        from bisos.banna import platformAccts
+        for each in platformAccts.platformAcctsList:
+            try:
+                pwd.getpwnam(each.acctName)
+                here = "exists"
+            except KeyError:
+                here = "absent"
+            print(f"{each.acctName:<12} {here:<7} {','.join(each.roles):<20} {each.acctDescription or ''}")
+
+        return cmndOutcome.set(opError=b.OpError.Success, opResults=platformAccts.capabilityGroupsAccts(),)
 
 
 ####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "updateEtcHosts" :comment "" :extent "verify" :ro "cli" :parsMand "" :parsOpt "" :argsMin 1 :argsMax 1 :pyInv ""
